@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/cadastro.css" />
+    <link rel="icon" type="image/png" href="pictures/logo.png" />
+    <title>Cadastro | FinanPlan</title>
+  </head>
+
+  <body>
+    <div class="formulario">
+      <div class="logo">
+        <h1>FinanPlan</h1>
+      </div>
+
+      <p class="subtitulo">Crie sua conta e organize suas finanças</p>
+
+      <form id="cadastro-form">
+        <div class="caixa-formulario">
+          <input type="text" id="nome" placeholder="Nome completo" autocomplete="name" required />
+          <i class="bx bx-user"></i>
+        </div>
+
+        <div class="caixa-formulario">
+          <input type="email" id="email" placeholder="E-mail" autocomplete="email" required />
+          <i class="bx bx-envelope"></i>
+        </div>
+
+        <div class="caixa-formulario">
+          <input type="password" id="senha" placeholder="Senha" autocomplete="new-password" minlength="6" required />
+          <i class="bx bx-lock-alt"></i>
+        </div>
+
+        <div class="caixa-formulario">
+          <input type="password" id="confirmar-senha" placeholder="Confirmar senha" autocomplete="new-password" minlength="6" required />
+          <i class="bx bx-lock"></i>
+        </div>
+
+        <button type="submit" id="botao-entrar">Criar conta</button>
+
+        <div class="separador">
+          <span>OU</span>
+        </div>
+
+        <button type="button" id="google-login" class="botao-google">
+          <i class="bx bxl-google"></i>
+          <span>Continuar com Google</span>
+        </button>
+
+        <div class="link-registro">
+          <p>
+            Já possui uma conta?
+            <a href="index.html">Entrar</a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="scripts/cadastro.js"></script>
+  </body>
+</html>

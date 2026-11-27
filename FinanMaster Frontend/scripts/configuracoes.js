@@ -9,7 +9,7 @@ import { app } from "../firebase.js";
 
 const auth = getAuth(app);
 
-const API_BASE = "http://localhost:3000";
+const API_BASE = "https://backend-finanplan.vercel.app";
 const API_URL = `${API_BASE}/config`;
 
 const PAGINA_LOGIN = "index.html";

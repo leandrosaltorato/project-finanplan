@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const API_URL = "http://localhost:3000/chat/mensagem";
+  const API_URL = "https://backend-finanplan.vercel.app/chat/mensagem";
   const MAX_HISTORICO = 20; 
   const TIMEOUT_MS = 30000;
   const BOAS_VINDAS =

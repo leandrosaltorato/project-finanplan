@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://backend-finanplan.vercel.app";
 
 document.addEventListener("DOMContentLoaded", () => {
   const paginaAtual = location.pathname.split("/").pop();

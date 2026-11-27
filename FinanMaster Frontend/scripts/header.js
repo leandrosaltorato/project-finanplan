@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://backend-finanplan.vercel.app";
 
 const ACOES_RAPIDAS = {
   "nova-transacao": { pagina: "transacoes.html", botao: "#btn-nova-transacao" },
