@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 let transacoes = [];
 let paginaAtual = 1;
 let transacaoParaExcluir = null;
+let transacaoEditando = null;
 let tipoAtual = "ENTRADA";
 
 const itensPorPagina = 10;
@@ -186,6 +187,20 @@ function configurarEventos() {
 
   if (lista) {
     lista.addEventListener("click", (event) => {
+      const botaoEditar = event.target.closest(".acao-btn.editar");
+
+      if (botaoEditar) {
+        const transacaoEdicao = transacoes.find(
+          (item) => String(item.id) === String(botaoEditar.dataset.id),
+        );
+
+        if (transacaoEdicao) {
+          abrirModalEditar(transacaoEdicao);
+        }
+
+        return;
+      }
+
       const botaoExcluir = event.target.closest(".acao-btn.excluir");
 
       if (!botaoExcluir) return;
@@ -433,9 +448,15 @@ async function salvarNovaTransacao() {
     return;
   }
 
+  const editando = Boolean(transacaoEditando);
+
   try {
-    const response = await fetch(`${API_URL}/transacoes/cadastrar`, {
-      method: "POST",
+    const url = editando
+      ? `${API_URL}/transacoes/atualizar/${transacaoEditando.id}`
+      : `${API_URL}/transacoes/cadastrar`;
+
+    const response = await fetch(url, {
+      method: editando ? "PUT" : "POST",
       headers: {
         "Content-Type": "application/json",
       },
@@ -455,7 +476,9 @@ async function salvarNovaTransacao() {
 
     if (!response.ok) {
       alert(
-        resultado.detalhes || resultado.erro || "Erro ao cadastrar transação.",
+        resultado.detalhes ||
+          resultado.erro ||
+          `Erro ao ${editando ? "editar" : "cadastrar"} transação.`,
       );
       return;
     }
@@ -466,9 +489,13 @@ async function salvarNovaTransacao() {
 
     await carregarTransacoes();
 
-    alert("Transação cadastrada com sucesso!");
+    alert(
+      editando
+        ? "Transação atualizada com sucesso!"
+        : "Transação cadastrada com sucesso!",
+    );
   } catch (error) {
-    console.error("Erro ao cadastrar transação:", error);
+    console.error("Erro ao salvar transação:", error);
     alert("Não foi possível conectar ao servidor.");
   }
 }
@@ -673,6 +700,15 @@ function renderizarTransacoes() {
 
       <div class="transacao-acoes">
         <button
+          class="acao-btn editar"
+          type="button"
+          data-id="${transacao.id}"
+          title="Editar"
+        >
+          <span class="material-icons">edit</span>
+        </button>
+
+        <button
           class="acao-btn excluir"
           type="button"
           data-id="${transacao.id}"
@@ -798,6 +834,9 @@ function abrirModal() {
 
   limparFormulario();
 
+  transacaoEditando = null;
+  definirTextosModal("Nova Transação", "Salvar Transação");
+
   tipoAtual = "ENTRADA";
 
   document.querySelectorAll(".modal-tab").forEach((tab) => {
@@ -827,12 +866,76 @@ function abrirModal() {
   }
 }
 
+function definirTextosModal(titulo, textoBotao) {
+  const tituloEl = document.getElementById("modal-titulo");
+  const botaoEl = document.getElementById("btn-salvar-texto");
+
+  if (tituloEl) tituloEl.textContent = titulo;
+  if (botaoEl) botaoEl.textContent = textoBotao;
+}
+
+function abrirModalEditar(transacao) {
+  const modal = document.getElementById("modal-overlay");
+
+  if (!modal) return;
+
+  limparFormulario();
+
+  transacaoEditando = transacao;
+  tipoAtual = transacao.tipo === "SAIDA" ? "SAIDA" : "ENTRADA";
+
+  definirTextosModal("Editar Transação", "Salvar Alterações");
+
+  document.querySelectorAll(".modal-tab").forEach((tab) => {
+    const tipoTab = tab.dataset.tipo === "despesa" ? "SAIDA" : "ENTRADA";
+    tab.classList.toggle("active", tipoTab === tipoAtual);
+  });
+
+  atualizarCategorias();
+
+  const dataStr = String(transacao.data || "");
+  let dataValor = "";
+
+  if (/^\d{4}-\d{2}-\d{2}/.test(dataStr)) {
+    dataValor = dataStr.slice(0, 10);
+  } else if (dataStr) {
+    const d = new Date(dataStr);
+
+    if (!Number.isNaN(d.getTime())) {
+      dataValor = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+  }
+
+  const categoriaId = transacao.categoria?.id || transacao.categoriaId || "";
+
+  const valores = {
+    "nova-descricao": transacao.descricao || "",
+    "nova-valor": transacao.valor,
+    "nova-data": dataValor,
+    "nova-categoria": categoriaId,
+    "nova-metodo": transacao.metodo || "",
+    "nova-obs": transacao.observacao || "",
+  };
+
+  Object.entries(valores).forEach(([id, valor]) => {
+    const elemento = document.getElementById(id);
+
+    if (elemento) {
+      elemento.value = valor;
+    }
+  });
+
+  modal.classList.add("aberto");
+}
+
 function fecharModal() {
   const modal = document.getElementById("modal-overlay");
 
   if (modal) {
     modal.classList.remove("aberto");
   }
+
+  transacaoEditando = null;
 }
 
 function abrirModalExcluir(transacao) {

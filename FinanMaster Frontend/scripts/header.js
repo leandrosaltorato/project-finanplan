@@ -67,10 +67,23 @@ function injetarEstiloPreferencias() {
   document.head.appendChild(estilo);
 }
 
+const LOGO_ESCURO = "pictures/logo branco.png"; // caminho relativo às páginas HTML (raiz)
+
+function atualizarLogo(escuro) {
+  document.querySelectorAll("img.logo").forEach((img) => {
+    if (!img.dataset.logoClara) {
+      img.dataset.logoClara = img.getAttribute("src");
+    }
+
+    img.src = escuro ? encodeURI(LOGO_ESCURO) : img.dataset.logoClara;
+  });
+}
+
 function aplicarPreferencias() {
   const escuro = lerPreferencia("tema") === "dark";
 
   document.body.classList.toggle("dark-theme", escuro);
+  atualizarLogo(escuro);
   document.body.classList.toggle(
     "ocultar-valores",
     lerPreferencia("ocultarValores") === "1",
@@ -94,6 +107,7 @@ window.addEventListener("storage", aplicarPreferencias);
 
 document.addEventListener("DOMContentLoaded", async () => {
   await carregarHeader();
+  aplicarPreferencias();
 
   iniciarPaginaAtiva();
   iniciarUsuario();
@@ -585,3 +599,10 @@ function iniciarPesquisa() {
     }
   });
 }
+
+const css = document.createElement("link");
+css.rel = "stylesheet";
+css.href = new URL("../styles/chatbot.css", import.meta.url).href;
+document.head.appendChild(css);
+
+import("./chatbot.js");

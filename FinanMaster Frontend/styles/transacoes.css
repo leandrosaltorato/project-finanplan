@@ -379,7 +379,7 @@ main {
   display: grid;
   grid-template-columns:
     minmax(180px, 2fr) minmax(100px, 1.2fr) minmax(80px, 1fr)
-    minmax(90px, 1fr) minmax(100px, 1.2fr) 60px;
+    minmax(90px, 1fr) minmax(100px, 1.2fr) 90px;
   align-items: center;
   padding: 0.9rem var(--card-padding);
   background: linear-gradient(135deg, var(--fp-green), #0c7a4a);
@@ -394,7 +394,7 @@ main {
   display: grid;
   grid-template-columns:
     minmax(180px, 2fr) minmax(100px, 1.2fr) minmax(80px, 1fr)
-    minmax(90px, 1fr) minmax(100px, 1.2fr) 60px;
+    minmax(90px, 1fr) minmax(100px, 1.2fr) 90px;
   align-items: center;
   min-width: 0;
   padding: 1rem var(--card-padding);
